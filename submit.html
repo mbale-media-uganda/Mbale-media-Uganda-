@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07142e">
+<meta name="description" content="Submit your Gospel song to Mbale Media Uganda for review and promotion.">
+<title>Submit Your Gospel Music | Mbale Media Uganda</title>
+<style>
+:root{--navy:#06132b;--gold:#f5bd22;--white:#fff;--muted:#c8d3e8}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#050b18,#0b2450);color:var(--white);font:16px/1.6 Arial,sans-serif}.wrap{width:min(760px,92%);margin:42px auto}.top a{color:var(--gold);text-decoration:none;font-weight:bold}.panel{margin-top:22px;padding:clamp(22px,5vw,40px);background:#0a1933;border:1px solid #e7b52c66;border-radius:20px;box-shadow:0 18px 55px #0006}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:8px 0 14px}h1 span,.gold{color:var(--gold)}p,.muted{color:var(--muted)}label{display:block;font-weight:bold;margin:16px 0 6px}input,textarea{width:100%;padding:13px;border-radius:9px;border:1px solid #52617b;background:#071329;color:white;font:inherit}textarea{min-height:90px}.btn{display:inline-block;border:0;border-radius:30px;padding:14px 22px;margin-top:22px;background:var(--gold);color:#171108;font-weight:800;text-decoration:none;cursor:pointer}.note{padding:15px;border-left:3px solid var(--gold);background:#10264b;margin:20px 0}.small{font-size:.9rem}footer{text-align:center;color:#9eabc3;padding:24px}
+</style></head>
+<body><main class="wrap"><div class="top"><a href="index.html">← Back to Mbale Media Uganda</a></div>
+<div class="panel"><div class="gold"><strong>MBALE MEDIA UGANDA</strong></div><h1>Submit Your <span>Gospel Music</span></h1>
+<p>Are you a Gospel artist? Send us your song for consideration, artist features and possible promotion.</p>
+<div class="note"><strong class="gold">How submission works</strong><br>Complete the details below, then your email app will open with your submission prepared. Attach your MP3 song and artist photo before sending.</div>
+<form id="submission">
+<label for="artist">Artist / Group name *</label><input id="artist" required placeholder="Your artist or group name">
+<label for="song">Song title *</label><input id="song" required placeholder="Title of your song">
+<label for="phone">Phone / WhatsApp *</label><input id="phone" required type="tel" placeholder="+256...">
+<label for="location">Your location</label><input id="location" placeholder="Town / District">
+<label for="link">YouTube or music link</label><input id="link" type="url" placeholder="https://...">
+<label for="message">Message to Mbale Media</label><textarea id="message" placeholder="Tell us briefly about the song or your promotion request."></textarea>
+<button class="btn" type="submit">Continue to email submission</button>
+</form>
+<p class="small">Please attach your MP3 audio file (and artist photo if available) in your email. Sending this form does not guarantee publication or promotion; our team will review your submission.</p>
+<div class="note"><strong>Email:</strong> <a class="gold" href="mailto:mediadailymbale@gmail.com">mediadailymbale@gmail.com</a><br><span class="small">If your email app does not open, send your details and attachments directly to this address.</span></div>
+</div><footer>© Mbale Media Uganda • Promoting Gospel Music, Spreading the Word</footer></main>
+<script>
+document.getElementById('submission').addEventListener('submit',function(e){e.preventDefault();const v=id=>document.getElementById(id).value.trim();const body=['Artist / Group: '+v('artist'),'Song title: '+v('song'),'Phone / WhatsApp: '+v('phone'),'Location: '+v('location'),'Music link: '+v('link'),'Message: '+v('message'),'','I will attach my MP3 song and artist photo (if available).'].join('\n');const url='mailto:mediadailymbale@gmail.com?subject='+encodeURIComponent('Gospel Music Submission - '+v('song'))+'&body='+encodeURIComponent(body);window.location.href=url;});
+</script></body></html>
