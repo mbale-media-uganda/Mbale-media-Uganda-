@@ -15,16 +15,21 @@
 <div class="note"><strong class="gold">How submission works</strong><br>Complete the details below. WhatsApp will open with your song details ready to send. Attach your MP3 audio and cover artwork in the WhatsApp chat before tapping Send.</div>
 <form id="submission">
 <label for="artist">Artist / Group name *</label><input id="artist" required placeholder="Your artist or group name">
+<label for="fullname">Artist's full name *</label><input id="fullname" required placeholder="Your full name">
+<label for="phone">Phone / WhatsApp *</label><input id="phone" type="tel" required placeholder="+256...">
+<label for="email">Email address *</label><input id="email" type="email" required placeholder="you@example.com">
+<label for="location">District *</label><input id="location" required placeholder="Your district">
 <label for="song">Song title *</label><input id="song" required placeholder="Title of your song">
-<label for="phone">Phone / WhatsApp *</label><input id="phone" required type="tel" placeholder="+256...">
-<label for="location">Your location</label><input id="location" placeholder="Town / District">
-<label for="link">YouTube or music link</label><input id="link" type="url" placeholder="https://...">
-<label for="message">Message to Mbale Media</label><textarea id="message" placeholder="Tell us briefly about the song or your promotion request."></textarea>
+<label for="genre">Music genre *</label><input id="genre" required placeholder="Gospel, worship, praise...">
+<label for="language">Language of the song *</label><input id="language" required placeholder="Luganda, English, Lumasaba...">
+<label for="releasedate">Song release date *</label><input id="releasedate" type="date" required>
+<label for="link">YouTube / Audiomack link (optional)</label><input id="link" type="url" placeholder="https://...">
+<label for="message">Short song description (optional)</label><textarea id="message" placeholder="Tell us briefly about your song or promotion request."></textarea>
 <button class="btn" type="submit">Continue to WhatsApp submission</button>
 </form>
 <p class="small">When WhatsApp opens, attach your MP3 audio file and cover artwork (and artist photo if available), then tap Send. Sending a submission does not guarantee publication or promotion; our team will review it.</p>
 <div class="note"><strong>Email:</strong> <a class="gold" href="mailto:mediadailymbale@gmail.com">mediadailymbale@gmail.com</a><br><strong>WhatsApp:</strong> <a class="gold" href="https://wa.me/256744007420" target="_blank" rel="noopener">0744 007420</a><br><span class="small">If your email app does not open, send your details and attachments directly to this address.</span></div>
 </div><footer>© Mbale Media Uganda • Promoting Gospel Music, Spreading the Word</footer></main>
 <script>
-document.getElementById('submission').addEventListener('submit',function(e){e.preventDefault();const v=id=>document.getElementById(id).value.trim();const body=['HELLO MBALE MEDIA UGANDA — SONG SUBMISSION','Artist / Group: '+v('artist'),'Song title: '+v('song'),'Phone / WhatsApp: '+v('phone'),'Location: '+v('location'),'Music link: '+v('link'),'Message: '+v('message'),'','I am attaching my MP3 audio and cover artwork here on WhatsApp.'].join('\\n');const url='https://wa.me/256744007420?text='+encodeURIComponent(body);window.open(url,'_blank','noopener');});
+document.getElementById('submission').addEventListener('submit',function(e){e.preventDefault();const v=id=>document.getElementById(id).value.trim();const body=['MBALE MEDIA UGANDA — SONG SUBMISSION','Artist / Group: '+v('artist'),"Artist's full name: "+v('fullname'),'Phone / WhatsApp: '+v('phone'),'Email: '+v('email'),'District: '+v('location'),'Song title: '+v('song'),'Music genre: '+v('genre'),'Language: '+v('language'),'Release date: '+v('releasedate'),'Music link: '+(v('link')||'Not provided'),'Song description: '+(v('message')||'Not provided'),'','I am attaching my MP3 audio and cover artwork in this WhatsApp chat.'].join('\\n');const url='https://wa.me/256744007420?text='+encodeURIComponent(body);window.location.href=url;});
 </script></body></html>
