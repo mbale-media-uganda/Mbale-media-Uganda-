@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101214">
-<meta name="description" content="Submit your Gospel song to Mbale Media Uganda for review and promotion.">
+<meta name="description" content="Submit your Gospel song and MP3 track to Mbale Media Uganda for review and promotion.">
 <title>Submit Your Gospel Music | Mbale Media Uganda</title>
 <style>
 :root{--bg:#101214;--panel:#1a1e21;--gold:#d8b66a;--white:#f2f1ed;--muted:#a5a8a8;--line:#ffffff24}
@@ -16,15 +16,15 @@ h1{font-size:clamp(2.5rem,7vw,4.5rem);line-height:1.02;letter-spacing:-.04em;mar
 p,.muted{color:var(--muted)}label{display:block;font-weight:700;margin:17px 0 7px}
 input,textarea{width:100%;padding:13px 14px;border-radius:8px;border:1px solid #ffffff30;background:#111518;color:var(--white);font:inherit}
 input:focus,textarea:focus{outline:1px solid var(--gold);border-color:var(--gold)}textarea{min-height:100px;resize:vertical}
-.btn{display:inline-block;border:1px solid var(--gold);border-radius:3px;padding:14px 21px;margin-top:22px;background:var(--gold);color:#17130b;font-weight:900;text-decoration:none;cursor:pointer}
-.note{padding:16px 18px;border-left:3px solid var(--gold);background:#d8b66a10;margin:20px 0;color:var(--muted);border-radius:0 8px 8px 0}
-.small{font-size:.86rem}footer{text-align:center;color:#989e9d;padding:25px 12px;border-top:1px solid var(--line)}
+input[type=file]{padding:10px}.btn{display:inline-block;border:1px solid var(--gold);border-radius:3px;padding:14px 21px;margin-top:22px;background:var(--gold);color:#17130b;font-weight:900;text-decoration:none;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:wait}.note{padding:16px 18px;border-left:3px solid var(--gold);background:#d8b66a10;margin:20px 0;color:var(--muted);border-radius:0 8px 8px 0}
+.small{font-size:.86rem}#status{margin-top:18px;white-space:pre-wrap}footer{text-align:center;color:#989e9d;padding:25px 12px;border-top:1px solid var(--line)}
 </style></head>
 <body><main class="wrap">
 <div class="top"><div class="brand">MBALE MEDIA<small>UGANDA</small></div><a href="index.html">← Back to website</a></div>
 <div class="panel"><div class="eyebrow">Your music • Your ministry • Your platform</div><h1>Submit your <span>Gospel music.</span></h1>
 <p>Are you a Gospel artist? Share your latest release with Mbale Media Uganda for review, artist features and possible promotion.</p>
-<div class="note"><strong class="gold">How it works</strong><br>Complete the form. WhatsApp will open with your details prepared. Attach your MP3 audio and cover artwork in the WhatsApp chat, then tap Send.</div>
+<div class="note"><strong class="gold">Upload requirements</strong><br>Select your MP3 track (maximum 8 MB) and cover artwork (JPG, PNG or WEBP, maximum 3 MB). Your files will be saved to the Mbale Media Uganda submissions folder in the administrator's Google Drive. WhatsApp will open after submission as a contact/notification option.</div>
 <form id="submission">
 <label for="artist">Artist / Group name *</label><input id="artist" required placeholder="Your artist or group name">
 <label for="fullname">Artist's full name *</label><input id="fullname" required placeholder="Your full name">
@@ -37,15 +37,46 @@ input:focus,textarea:focus{outline:1px solid var(--gold);border-color:var(--gold
 <label for="releasedate">Song release date *</label><input id="releasedate" type="date" required>
 <label for="link">YouTube / Audiomack link (optional)</label><input id="link" type="url" placeholder="https://...">
 <label for="message">Short song description (optional)</label><textarea id="message" placeholder="Tell us briefly about your song."></textarea>
-<button class="btn" type="submit">Submit song & continue to WhatsApp ↗</button>
+<label for="audio">MP3 audio track * (maximum 8 MB)</label><input id="audio" type="file" accept=".mp3,audio/mpeg" required>
+<label for="cover">Song cover artwork * (JPG, PNG or WEBP; maximum 3 MB)</label><input id="cover" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required>
+<button class="btn" id="submitButton" type="submit">Upload song & submit ↗</button>
 </form>
-<p class="small">When WhatsApp opens, attach your MP3 audio file and cover artwork (and artist photo if available), then tap Send. Sending a submission does not guarantee publication or promotion; our team will review it.</p>
+<p id="status" class="small" role="status" aria-live="polite"></p>
+<p class="small">Your submission will be marked Pending for review. Uploading does not guarantee publication or promotion. Please keep WhatsApp available in case our team needs to contact you.</p>
 <div class="note"><strong class="gold">Need help?</strong><br>Email: <a class="gold" href="mailto:mediadailymbale@gmail.com">mediadailymbale@gmail.com</a><br>WhatsApp: <a class="gold" href="https://wa.me/256744007420" target="_blank" rel="noopener">0744 007420</a></div>
 </div><footer>© Mbale Media Uganda • Promoting Gospel Music, Spreading the Word</footer></main>
 <script>
 const SHEETS_ENDPOINT="https://script.google.com/macros/s/AKfycbwdNKKL7OVueYW644AmYtaJrv_VtFz3SXiMQRzsAXZ0zAzEGvZx9T0G6uG-ZOcGt1Ef/exec";
-document.getElementById('submission').addEventListener('submit',function(e){e.preventDefault();const v=id=>document.getElementById(id).value.trim();
-const payload={action:'song',artistName:v('artist'),fullName:v('fullname'),phone:v('phone'),email:v('email'),district:v('location'),songTitle:v('song'),genre:v('genre'),language:v('language'),releaseDate:v('releasedate'),songLink:v('link'),description:v('message')};
-fetch(SHEETS_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).catch(()=>{});
-const body=['MBALE MEDIA UGANDA — SONG SUBMISSION','Artist / Group: '+v('artist'),"Artist's full name: "+v('fullname),'Phone / WhatsApp: '+v('phone'),'Email: '+v('email'),'District: '+v('location'),'Song title: '+v('song'),'Music genre: '+v('genre'),'Language: '+v('language'),'Release date: '+v('releasedate'),'Music link: '+(v('link')||'Not provided'),'Song description: '+(v('message')||'Not provided'),'','I am attaching my MP3 audio and cover artwork in this WhatsApp chat.'].join('\n');const url='https://wa.me/256744007420?text='+encodeURIComponent(body);window.open(url,'_blank');document.querySelector('#submission button[type=submit]').textContent='Submission sent to WhatsApp — attach your audio';});
+const $=id=>document.getElementById(id);
+const value=id=>$(id).value.trim();
+function fileAsDataUrl(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Could not read '+file.name));reader.readAsDataURL(file);});}
+$('submission').addEventListener('submit',async function(e){
+  e.preventDefault();
+  const audio=$('audio').files[0],cover=$('cover').files[0];
+  if(!audio||!cover){$('status').textContent='Please select both the MP3 track and cover artwork.';return;}
+  if(audio.size>8*1024*1024){$('status').textContent='Your MP3 is too large. Maximum size is 8 MB.';return;}
+  if(!/\.mp3$/i.test(audio.name)||!['audio/mpeg','audio/mp3'].includes(audio.type)){ $('status').textContent='Please choose a valid MP3 audio file.';return;}
+  if(cover.size>3*1024*1024){$('status').textContent='Your cover image is too large. Maximum size is 3 MB.';return;}
+  if(!['image/jpeg','image/png','image/webp'].includes(cover.type)){ $('status').textContent='Cover artwork must be JPG, PNG or WEBP.';return;}
+  const button=$('submitButton');button.disabled=true;button.textContent='Uploading files…';$('status').textContent='Preparing your audio and artwork. Please keep this page open.';
+  try{
+    const [audioData,coverData]=await Promise.all([fileAsDataUrl(audio),fileAsDataUrl(cover)]);
+    const payload={
+      action:'song',
+      artistName:value('artist'),fullName:value('fullname'),phone:value('phone'),email:value('email'),
+      district:value('location'),songTitle:value('song'),genre:value('genre'),language:value('language'),
+      releaseDate:value('releasedate'),songLink:value('link'),description:value('message'),
+      audio:{name:audio.name,mimeType:audio.type,data:audioData},
+      cover:{name:cover.name,mimeType:cover.type,data:coverData}
+    };
+    await fetch(SHEETS_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+    $('status').textContent='Your upload request has been sent. WhatsApp will open so you can notify Mbale Media Uganda. Because the browser cannot read the server response, please contact us if you do not receive confirmation.';
+    const message=['MBALE MEDIA UGANDA — SONG UPLOAD SUBMITTED','Artist: '+value('artist'),'Song: '+value('song'),'Phone: '+value('phone'),'I have submitted my MP3 and cover artwork through the website. Please confirm receipt.'].join('\n');
+    window.location.href='https://wa.me/256744007420?text='+encodeURIComponent(message);
+    button.textContent='Upload request sent';
+  }catch(err){
+    $('status').textContent='Upload could not be sent: '+(err.message||err)+'. Please try again or contact us on WhatsApp.';
+    button.disabled=false;button.textContent='Try upload again ↗';
+  }
+});
 </script></body></html>
