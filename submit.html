@@ -37,11 +37,15 @@ input:focus,textarea:focus{outline:1px solid var(--gold);border-color:var(--gold
 <label for="releasedate">Song release date *</label><input id="releasedate" type="date" required>
 <label for="link">YouTube / Audiomack link (optional)</label><input id="link" type="url" placeholder="https://...">
 <label for="message">Short song description (optional)</label><textarea id="message" placeholder="Tell us briefly about your song."></textarea>
-<button class="btn" type="submit">Continue to WhatsApp ↗</button>
+<button class="btn" type="submit">Submit song & continue to WhatsApp ↗</button>
 </form>
 <p class="small">When WhatsApp opens, attach your MP3 audio file and cover artwork (and artist photo if available), then tap Send. Sending a submission does not guarantee publication or promotion; our team will review it.</p>
 <div class="note"><strong class="gold">Need help?</strong><br>Email: <a class="gold" href="mailto:mediadailymbale@gmail.com">mediadailymbale@gmail.com</a><br>WhatsApp: <a class="gold" href="https://wa.me/256744007420" target="_blank" rel="noopener">0744 007420</a></div>
 </div><footer>© Mbale Media Uganda • Promoting Gospel Music, Spreading the Word</footer></main>
 <script>
-document.getElementById('submission').addEventListener('submit',function(e){e.preventDefault();const v=id=>document.getElementById(id).value.trim();const body=['MBALE MEDIA UGANDA — SONG SUBMISSION','Artist / Group: '+v('artist'),"Artist's full name: "+v('fullname),'Phone / WhatsApp: '+v('phone'),'Email: '+v('email'),'District: '+v('location'),'Song title: '+v('song'),'Music genre: '+v('genre'),'Language: '+v('language'),'Release date: '+v('releasedate'),'Music link: '+(v('link')||'Not provided'),'Song description: '+(v('message')||'Not provided'),'','I am attaching my MP3 audio and cover artwork in this WhatsApp chat.'].join('\n');const url='https://wa.me/256744007420?text='+encodeURIComponent(body);window.location.href=url;});
+const SHEETS_ENDPOINT="https://script.google.com/macros/s/AKfycbwdNKKL7OVueYW644AmYtaJrv_VtFz3SXiMQRzsAXZ0zAzEGvZx9T0G6uG-ZOcGt1Ef/exec";
+document.getElementById('submission').addEventListener('submit',function(e){e.preventDefault();const v=id=>document.getElementById(id).value.trim();
+const payload={action:'song',artistName:v('artist'),fullName:v('fullname'),phone:v('phone'),email:v('email'),district:v('location'),songTitle:v('song'),genre:v('genre'),language:v('language'),releaseDate:v('releasedate'),songLink:v('link'),description:v('message')};
+fetch(SHEETS_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).catch(()=>{});
+const body=['MBALE MEDIA UGANDA — SONG SUBMISSION','Artist / Group: '+v('artist'),"Artist's full name: "+v('fullname),'Phone / WhatsApp: '+v('phone'),'Email: '+v('email'),'District: '+v('location'),'Song title: '+v('song'),'Music genre: '+v('genre'),'Language: '+v('language'),'Release date: '+v('releasedate'),'Music link: '+(v('link')||'Not provided'),'Song description: '+(v('message')||'Not provided'),'','I am attaching my MP3 audio and cover artwork in this WhatsApp chat.'].join('\n');const url='https://wa.me/256744007420?text='+encodeURIComponent(body);window.open(url,'_blank');document.querySelector('#submission button[type=submit]').textContent='Submission sent to WhatsApp — attach your audio';});
 </script></body></html>
